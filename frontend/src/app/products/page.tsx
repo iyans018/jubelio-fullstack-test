@@ -35,6 +35,11 @@ export default function ProductsPage() {
   }, [loadFirstPage]);
 
   useEffect(() => {
+    // Re-arm the observer after each load: if the sentinel was already visible
+    // while page 1 was still loading, `loadMore()` bailed out and no further
+    // intersection event would ever fire until the user scrolled again.
+    if (loading || !hasMore) return;
+
     const sentinel = sentinelRef.current;
     if (!sentinel) return;
 
@@ -49,7 +54,7 @@ export default function ProductsPage() {
 
     observer.observe(sentinel);
     return () => observer.disconnect();
-  }, [loadMore]);
+  }, [loading, hasMore, items.length, loadMore]);
 
   async function handleDelete(product: Product) {
     const confirmed = window.confirm(
