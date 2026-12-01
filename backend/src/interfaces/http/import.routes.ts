@@ -1,6 +1,6 @@
 import type { FastifyPluginAsync } from 'fastify';
-import { importRequestSchema } from './schema.js';
-import { importProducts } from './service.js';
+import { importProducts } from '../../application/import/import.usecases.js';
+import { importRequestSchema } from './import.schema.js';
 
 const importRoutes: FastifyPluginAsync = async (app) => {
   app.post('/', async (request, reply) => {

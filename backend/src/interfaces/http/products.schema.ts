@@ -11,8 +11,7 @@ export const productCreateSchema = z
   .strict();
 
 /**
- * SKU is immutable, so it is not part of the patch schema at all:
- * sending `sku` in a PATCH body is rejected as an unknown key.
+ * SKU is immutable: sending `sku` in a PATCH body is rejected as an unknown key.
  */
 export const productUpdateSchema = productCreateSchema
   .omit({ sku: true })
@@ -26,6 +25,3 @@ export const productQuerySchema = z.object({
   limit: z.coerce.number().int().positive().max(100).optional(),
   search: z.string().trim().max(120).optional(),
 });
-
-export type ProductCreateInput = z.infer<typeof productCreateSchema>;
-export type ProductUpdateInput = z.infer<typeof productUpdateSchema>;

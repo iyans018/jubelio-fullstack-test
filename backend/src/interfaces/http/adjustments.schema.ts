@@ -30,6 +30,3 @@ export const adjustmentUpdateSchema = z
   .refine((value) => value.qty !== undefined || value.note !== undefined, {
     message: 'Provide at least one of qty or note',
   });
-
-export type AdjustmentCreateInput = z.infer<typeof adjustmentCreateSchema>;
-export type AdjustmentUpdateInput = z.infer<typeof adjustmentUpdateSchema>;

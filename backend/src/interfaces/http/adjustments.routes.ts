@@ -1,18 +1,18 @@
 import type { FastifyPluginAsync } from 'fastify';
-import { badRequest } from '../../lib/errors.js';
-import { parsePagination } from '../../lib/pagination.js';
-import {
-  adjustmentCreateSchema,
-  adjustmentQuerySchema,
-  adjustmentUpdateSchema,
-} from './schema.js';
 import {
   createAdjustment,
   deleteAdjustment,
   getAdjustment,
   listAdjustments,
   updateAdjustment,
-} from './service.js';
+} from '../../application/adjustments/adjustment.usecases.js';
+import { badRequest } from '../../lib/errors.js';
+import { parsePagination } from '../../lib/pagination.js';
+import {
+  adjustmentCreateSchema,
+  adjustmentQuerySchema,
+  adjustmentUpdateSchema,
+} from './adjustments.schema.js';
 
 interface IdParams {
   id: string;

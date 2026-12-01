@@ -1,17 +1,17 @@
 import type { FastifyPluginAsync } from 'fastify';
-import { parsePagination } from '../../lib/pagination.js';
 import {
   createProduct,
   deleteProduct,
   getProduct,
   listProducts,
   updateProduct,
-} from './service.js';
+} from '../../application/products/product.usecases.js';
+import { parsePagination } from '../../lib/pagination.js';
 import {
   productCreateSchema,
   productQuerySchema,
   productUpdateSchema,
-} from './schema.js';
+} from './products.schema.js';
 
 const productRoutes: FastifyPluginAsync = async (app) => {
   app.get('/', async (request) => {
