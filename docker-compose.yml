@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: jubelio-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jubelio
+      POSTGRES_PASSWORD: jubelio
+      POSTGRES_DB: jubelio
+    ports:
+      # Host port 5433 avoids clashing with a local PostgreSQL on 5432.
+      - "5433:5432"
+    volumes:
+      - jubelio_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jubelio -d jubelio"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  jubelio_pgdata:
