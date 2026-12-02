@@ -53,19 +53,13 @@ Useful extra scripts:
 backend/
   migrations/          plain .sql migrations, applied in filename order
   src/
-    interfaces/http/   Fastify routes + zod schemas (HTTP boundary)
-    application/       use cases: orchestration only
-      products/        list/detail/create/update/delete
-      adjustments/     stock-changing use cases use the unit of work
-      import/          orchestrates fetch + idempotent upsert
-    domain/stock.ts    pure stock invariant (canApplyDelta, stockAfter) + unit test
-    infrastructure/
-      repositories/    all raw SQL; accept a transaction-aware executor
-      unit-of-work.ts  withTransaction(): binds repositories to one tx
-      dummyjson.client.ts  external API client + row normalization
-    lib/               errors, pagination helpers
+    routes/            Fastify routes + zod schemas (HTTP boundary)
+    services/          orchestration + business rules
+    repositories/      all raw SQL; accept a transaction-aware executor
+    lib/               stock rules, errors, pagination, DummyJSON client
     plugins/           centralized error handler
     scripts/migrate.ts migration runner (tracked in schema_migrations)
+    db.ts              database connection + transaction helper
 frontend/
   src/app/             Next.js app router pages (/products, /adjustments)
   src/components/      card grid, table, modal, pagination, error banner
@@ -129,12 +123,12 @@ BEGIN;
 COMMIT;
 ```
 
-In code this is split across the layers:
+In code this is split across two layers:
 
-- `domain/stock.ts` holds the pure invariant (`canApplyDelta`) and is unit-tested.
-- `application/adjustments/adjustment.usecases.ts` orchestrates the lock, rule check and write.
-- `infrastructure/unit-of-work.ts` (`withTransaction`) binds both repositories to the same
-  transaction task, so the lock and the write share one connection.
+- `lib/stock.ts` holds the pure invariant (`canApplyDelta`) and is unit-tested.
+- `services/adjustment.service.ts` orchestrates the lock, rule check and write.
+- `db.ts` (`withTransaction`) binds both repositories to the same transaction task, so the
+  lock and the write share one connection.
 
 Because `pg-promise`'s `db.tx()` pins one connection for the whole callback, the `FOR UPDATE`
 row lock is held until `COMMIT`. A second concurrent request for the same SKU blocks on
