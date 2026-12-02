@@ -8,7 +8,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "migrate": "tsx src/scripts/migrate.ts",
-    "test": "tsx --test src/domain/stock.test.ts",
+    "test": "tsx --test src/lib/stock.test.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
