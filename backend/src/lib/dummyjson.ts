@@ -1,5 +1,5 @@
 import { config } from '../config.js';
-import { AppError } from '../lib/errors.js';
+import { AppError } from './errors.js';
 import type { ProductImportRow } from '../types.js';
 
 interface DummyProduct {

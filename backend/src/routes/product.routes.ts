@@ -5,13 +5,13 @@ import {
   getProduct,
   listProducts,
   updateProduct,
-} from '../../application/products/product.usecases.js';
-import { parsePagination } from '../../lib/pagination.js';
+} from '../services/product.service.js';
+import { parsePagination } from '../lib/pagination.js';
 import {
   productCreateSchema,
   productQuerySchema,
   productUpdateSchema,
-} from './products.schema.js';
+} from './product.schema.js';
 
 const productRoutes: FastifyPluginAsync = async (app) => {
   app.get('/', async (request) => {

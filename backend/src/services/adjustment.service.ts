@@ -1,16 +1,15 @@
-import { db } from '../../db.js';
-import { canApplyDelta } from '../../domain/stock.js';
-import { createAdjustmentRepository } from '../../infrastructure/repositories/adjustment.repository.js';
-import { createProductRepository } from '../../infrastructure/repositories/product.repository.js';
-import { withTransaction } from '../../infrastructure/unit-of-work.js';
-import { insufficientStock, notFound } from '../../lib/errors.js';
-import type { PaginationInput } from '../../lib/pagination.js';
+import { db, withTransaction } from '../db.js';
+import { canApplyDelta } from '../lib/stock.js';
+import { createAdjustmentRepository } from '../repositories/adjustment.repository.js';
+import { createProductRepository } from '../repositories/product.repository.js';
+import { insufficientStock, notFound } from '../lib/errors.js';
+import type { PaginationInput } from '../lib/pagination.js';
 import type {
   Adjustment,
   CreateAdjustmentInput,
   Paged,
   UpdateAdjustmentInput,
-} from '../../types.js';
+} from '../types.js';
 
 export function listAdjustments(
   pagination: PaginationInput,

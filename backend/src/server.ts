@@ -3,9 +3,9 @@ import cors from '@fastify/cors';
 import { config } from './config.js';
 import { pgp } from './db.js';
 import { registerErrorHandler } from './plugins/error-handler.js';
-import adjustmentRoutes from './interfaces/http/adjustments.routes.js';
-import importRoutes from './interfaces/http/import.routes.js';
-import productRoutes from './interfaces/http/products.routes.js';
+import adjustmentRoutes from './routes/adjustment.routes.js';
+import importRoutes from './routes/import.routes.js';
+import productRoutes from './routes/product.routes.js';
 
 const app = Fastify({
   logger: {

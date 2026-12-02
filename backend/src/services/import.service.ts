@@ -1,7 +1,7 @@
-import { db } from '../../db.js';
-import { createProductRepository } from '../../infrastructure/repositories/product.repository.js';
-import { fetchDummyProductRows } from '../../infrastructure/dummyjson.client.js';
-import type { ImportProductsInput, ImportResult } from '../../types.js';
+import { db } from '../db.js';
+import { createProductRepository } from '../repositories/product.repository.js';
+import { fetchDummyProductRows } from '../lib/dummyjson.js';
+import type { ImportProductsInput, ImportResult } from '../types.js';
 
 /**
  * Orchestrates the external client and the idempotent bulk upsert.

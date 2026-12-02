@@ -37,7 +37,7 @@ export interface ImportResult {
   skipped: number;
 }
 
-/** Shared input shapes (neutral types used by interfaces/application/infrastructure). */
+/** Shared input shapes (neutral types used by routes/services/repositories). */
 export interface CreateProductInput {
   sku: string;
   title: string;

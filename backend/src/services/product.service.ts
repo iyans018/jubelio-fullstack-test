@@ -1,13 +1,13 @@
-import { db } from '../../db.js';
-import { createProductRepository } from '../../infrastructure/repositories/product.repository.js';
-import { badRequest, conflict, notFound } from '../../lib/errors.js';
-import type { PaginationInput } from '../../lib/pagination.js';
+import { db } from '../db.js';
+import { createProductRepository } from '../repositories/product.repository.js';
+import { badRequest, conflict, notFound } from '../lib/errors.js';
+import type { PaginationInput } from '../lib/pagination.js';
 import type {
   CreateProductInput,
   Paged,
   Product,
   UpdateProductInput,
-} from '../../types.js';
+} from '../types.js';
 
 const repository = () => createProductRepository(db);
 

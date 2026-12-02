@@ -5,14 +5,14 @@ import {
   getAdjustment,
   listAdjustments,
   updateAdjustment,
-} from '../../application/adjustments/adjustment.usecases.js';
-import { badRequest } from '../../lib/errors.js';
-import { parsePagination } from '../../lib/pagination.js';
+} from '../services/adjustment.service.js';
+import { badRequest } from '../lib/errors.js';
+import { parsePagination } from '../lib/pagination.js';
 import {
   adjustmentCreateSchema,
   adjustmentQuerySchema,
   adjustmentUpdateSchema,
-} from './adjustments.schema.js';
+} from './adjustment.schema.js';
 
 interface IdParams {
   id: string;

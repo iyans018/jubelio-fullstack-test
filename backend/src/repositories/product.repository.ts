@@ -1,17 +1,17 @@
-import { pgp } from '../../db.js';
+import { pgp } from '../db.js';
 import {
   paged,
   toOffset,
   type PaginationInput,
-} from '../../lib/pagination.js';
+} from '../lib/pagination.js';
 import type {
   CreateProductInput,
   Paged,
   Product,
   ProductImportRow,
   UpdateProductInput,
-} from '../../types.js';
-import type { Executor } from '../unit-of-work.js';
+} from '../types.js';
+import type { Executor } from '../db.js';
 
 const PRODUCT_SELECT = `
   SELECT

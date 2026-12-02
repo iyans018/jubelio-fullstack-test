@@ -2,13 +2,13 @@ import {
   paged,
   toOffset,
   type PaginationInput,
-} from '../../lib/pagination.js';
+} from '../lib/pagination.js';
 import type {
   Adjustment,
   CreateAdjustmentInput,
   Paged,
-} from '../../types.js';
-import type { Executor } from '../unit-of-work.js';
+} from '../types.js';
+import type { Executor } from '../db.js';
 
 const ADJUSTMENT_SELECT = `
   SELECT
